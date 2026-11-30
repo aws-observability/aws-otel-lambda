@@ -72,7 +72,7 @@ class AwsLambdaXrayContextAutoConfigurationCustomizerProviderTest {
   }
 
   private static TextMapPropagator xrayFallbackPropagator() {
-    return new LambdaXraySystemPropertyPropagator(AwsXrayPropagator.getInstance());
+    return new LambdaXraySystemPropertyPropagator(AwsXrayPropagator.getInstance(), name -> null);
   }
 
   private static SpanContext extract(TextMapPropagator propagator, Map<String, String> carrier) {
@@ -155,6 +155,62 @@ class AwsLambdaXrayContextAutoConfigurationCustomizerProviderTest {
     SpanContext spanContext = extract(xrayFallbackPropagator(), Collections.emptyMap());
 
     assertFalse(spanContext.isValid(), "a whitespace-only property must be treated as absent");
+  }
+
+  @Test
+  void emptyHeadersNoPropertyWithEnvVar_extractsEnvVarContext() {
+    // java11 runtime: the trace header is only available via _X_AMZN_TRACE_ID.
+    TextMapPropagator propagator =
+        new LambdaXraySystemPropertyPropagator(
+            AwsXrayPropagator.getInstance(),
+            name ->
+                AwsLambdaXrayContextAutoConfigurationCustomizerProvider.TRACE_HEADER_ENV_VAR.equals(
+                        name)
+                    ? PROPERTY_HEADER
+                    : null);
+
+    SpanContext spanContext = extract(propagator, Collections.emptyMap());
+
+    assertTrue(spanContext.isValid(), "expected a valid parent from the environment variable");
+    assertEquals(PROPERTY_TRACE_ID, spanContext.getTraceId());
+    assertEquals(PROPERTY_SPAN_ID, spanContext.getSpanId());
+  }
+
+  @Test
+  void propertyAndEnvVarBothSet_propertyWins() {
+    System.setProperty(
+        AwsLambdaXrayContextAutoConfigurationCustomizerProvider.TRACE_HEADER_PROPERTY,
+        PROPERTY_HEADER);
+    TextMapPropagator propagator =
+        new LambdaXraySystemPropertyPropagator(
+            AwsXrayPropagator.getInstance(), name -> SECOND_PROPERTY_HEADER);
+
+    SpanContext spanContext = extract(propagator, Collections.emptyMap());
+
+    assertEquals(
+        PROPERTY_TRACE_ID, spanContext.getTraceId(), "system property must take precedence");
+  }
+
+  @Test
+  void validEventHeaderWithEnvVar_eventHeaderWins() {
+    TextMapPropagator propagator =
+        new LambdaXraySystemPropertyPropagator(
+            AwsXrayPropagator.getInstance(), name -> PROPERTY_HEADER);
+
+    Map<String, String> carrier = Collections.singletonMap(XRAY_HEADER_KEY, EVENT_HEADER);
+    SpanContext spanContext = extract(propagator, carrier);
+
+    assertEquals(EVENT_TRACE_ID, spanContext.getTraceId(), "event header must take precedence");
+  }
+
+  @Test
+  void blankEnvVarAndNoProperty_noParent() {
+    TextMapPropagator propagator =
+        new LambdaXraySystemPropertyPropagator(AwsXrayPropagator.getInstance(), name -> "  ");
+
+    SpanContext spanContext = extract(propagator, Collections.emptyMap());
+
+    assertFalse(spanContext.isValid(), "a whitespace-only env var must be treated as absent");
   }
 
   @Test
