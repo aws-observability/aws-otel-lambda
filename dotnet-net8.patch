@@ -13,3 +13,19 @@ index 834996b..8c48170 100644
    layers = compact([
      var.collector_layer_arn
    ])
+diff --git a/dotnet/sample-apps/aws-sdk/wrapper/SampleApps/AwsSdkSample/AwsSdkSample.csproj b/dotnet/sample-apps/aws-sdk/wrapper/SampleApps/AwsSdkSample/AwsSdkSample.csproj
+index b60353d..e779d01 100644
+--- a/dotnet/sample-apps/aws-sdk/wrapper/SampleApps/AwsSdkSample/AwsSdkSample.csproj
++++ b/dotnet/sample-apps/aws-sdk/wrapper/SampleApps/AwsSdkSample/AwsSdkSample.csproj
+@@ -13,8 +13,8 @@
+     <PackageReference Include="AWSSDK.S3" Version="4.1.4" />
+     <PackageReference Include="Amazon.Lambda.Serialization.Json" Version="2.2.5" />
+     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+-    <PackageReference Include="OpenTelemetry.Instrumentation.AWS" Version="1.21.0" />
+-    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+-    <PackageReference Include="OpenTelemetry.Instrumentation.AWSLambda" Version="1.21.0" />
++    <PackageReference Include="OpenTelemetry.Instrumentation.AWS" Version="1.20.3" />
++    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
++    <PackageReference Include="OpenTelemetry.Instrumentation.AWSLambda" Version="1.20.3" />
+   </ItemGroup>
+ </Project>

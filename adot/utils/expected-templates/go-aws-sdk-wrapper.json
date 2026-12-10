@@ -9,14 +9,13 @@
     "name":"lambda-go.*"
   },
   {
-    "name":"lambda-go.*"
+    "name":"lambda-go.*|S3\\.ListBuckets"
   },
   {
-    "name":"S3.ListBuckets",
-    "inferred":true
+    "name":"lambda-go.*|S3\\.ListBuckets"
   },
   {
-    "name":"HTTP GET",
+    "name": "GET",
     "inferred":true,
     "http":{
       "request":{
