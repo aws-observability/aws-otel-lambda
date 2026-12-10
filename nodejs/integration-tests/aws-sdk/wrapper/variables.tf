@@ -37,5 +37,5 @@ variable "enable_collector_layer" {
 variable "runtime" {
   type        = string
   description = "NodeJS runtime version used for sample Lambda Function"
-  default     = "nodejs18.x"
+  default     = "nodejs22.x"
 }

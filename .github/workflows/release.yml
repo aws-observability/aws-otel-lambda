@@ -234,7 +234,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: ${{ env.TEST_LANGUAGE == 'nodejs' }}
         with:
-          node-version: '16'
+          node-version: '22'
       - name: Cache (NodeJS)
         uses: actions/cache@v4
         if: ${{ env.TEST_LANGUAGE == 'nodejs' }}
