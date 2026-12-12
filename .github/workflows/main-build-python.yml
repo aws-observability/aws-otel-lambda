@@ -114,6 +114,13 @@ jobs:
              test-framework/validator/src/main/resources/expected-data-template/lambdaExpectedTrace.mustache
           cd test-framework
           ./gradlew :validator:run --args="-c default-lambda-validation.yml --endpoint ${{ steps.extract-endpoint.outputs.stdout }} --region $AWS_REGION"
+      - name: Dump Lambda logs
+        if: always() && env.TERRAFORM_LAMBDA_FUNCTION_NAME != ''
+        run: |
+          aws logs filter-log-events \
+            --log-group-name "/aws/lambda/${{ env.TERRAFORM_LAMBDA_FUNCTION_NAME }}" \
+            --start-time "$(date -d '60 minutes ago' +%s)000" \
+            --query 'events[*].[message]' --output text || true
       - name: Destroy terraform
         if: always()
         run: terraform destroy -auto-approve
