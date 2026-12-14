@@ -25,18 +25,18 @@ jobs:
         architecture: [ amd64, arm64 ]
         runtime: [nodejs22.x, nodejs24.x, nodejs26.x]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: '~1.26.2'
           check-latest: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Cache (NodeJS)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/go/pkg/mod
@@ -44,7 +44,7 @@ jobs:
           key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}-go-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-node-
-      - uses: aws-actions/configure-aws-credentials@v4.0.2
+      - uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ secrets.INTEG_TEST_LAMBDA_ROLE_ARN }}
           role-duration-seconds: 7200
@@ -57,7 +57,7 @@ jobs:
       - name: Patch ADOT
         run: ./patch-upstream.sh
       - name: Login to Public ECR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: public.ecr.aws
       - name: Build layers / functions
@@ -73,7 +73,7 @@ jobs:
         run: |
           echo TERRAFORM_DIRECTORY=nodejs/integration-tests/aws-sdk/wrapper |
           tee --append $GITHUB_ENV
-      - uses: hashicorp/setup-terraform@v2
+      - uses: hashicorp/setup-terraform@v4
       - name: Initialize terraform
         run: terraform init
         working-directory: ${{ env.TERRAFORM_DIRECTORY }}
@@ -104,7 +104,7 @@ jobs:
       - name: Send request to endpoint
         run: curl -sS ${{ steps.extract-endpoint.outputs.stdout }}
       - name: Checkout test framework
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: aws-observability/aws-otel-test-framework
           path: test-framework
