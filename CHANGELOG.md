@@ -1,6 +1,47 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+
+## 🚀 2026-12-14 Release (Collector v0.166.0, CVE Remediation)
+
+> [!IMPORTANT]
+> **Security update:** ADOT Collector for Lambda moves from OTel Collector `v0.158.0` to `v0.166.0` to fix [GHSA-vf52-ppm4-c35w](https://github.com/advisories/GHSA-vf52-ppm4-c35w), CVE-2026-128085 and CVE-2026-128086.
+
+### 📦 Released layers
+
+| Architecture | Layer name | Contents | Compatible runtimes |
+|--------------|------------|----------|---------------------|
+| 🖥️ `amd64` | **`aws-otel-collector-amd64-ver-1-166-0`** | ADOT Collector for Lambda `v0.166.0` | [.NET](https://aws-otel.github.io/docs/getting-started/lambda/lambda-dotnet) · [Go](https://aws-otel.github.io/docs/getting-started/lambda/lambda-go) |
+| 💪 `arm64` | **`aws-otel-collector-arm64-ver-1-166-0`** | ADOT Collector for Lambda `v0.166.0` | [.NET](https://aws-otel.github.io/docs/getting-started/lambda/lambda-dotnet) · [Go](https://aws-otel.github.io/docs/getting-started/lambda/lambda-go) |
+
+- 🌍 Published to 16 commercial regions: us-east-1, us-east-2, us-west-1, us-west-2, ap-south-1, ap-northeast-1, ap-northeast-2, ap-southeast-1, ap-southeast-2, ca-central-1, eu-central-1, eu-north-1, eu-west-1, eu-west-2, eu-west-3, sa-east-1
+- 🔖 Built from Git commit [`3de6ac2f6ef66f1842f5c958b22216e24448050c`](https://github.com/aws-observability/aws-otel-lambda/commit/3de6ac2f6ef66f1842f5c958b22216e24448050c)
+
+### 🔐 Vulnerabilities fixed
+
+| Advisory | Component | Fixed by |
+|----------|-----------|----------|
+| [GHSA-vf52-ppm4-c35w](https://github.com/advisories/GHSA-vf52-ppm4-c35w) | `configgrpc`, `confighttp` | `v1.64.0`/`v0.158.0` → `v1.72.0`/`v0.166.0` |
+| CVE-2026-128085 | `go.opentelemetry.io/otel` | `v1.45.0` → `v1.48.0` |
+| CVE-2026-128086 | `go.opentelemetry.io/otel` | `v1.45.0` → `v1.48.0` |
+
+### ⬆️ Key dependency upgrades
+
+| Component | Previous | New |
+|-----------|----------|-----|
+| OTel Collector (contrib) | v0.158.0 | v0.166.0 |
+| OTel Collector core (component, pdata) | v1.64.0 | v1.72.0 |
+| go.opentelemetry.io/otel | v1.45.0 | v1.48.0 |
+| google.golang.org/grpc | v1.83.2 | v1.85.0 |
+| golang.org/x/net | v0.62.0 | v0.64.0 |
+| golang.org/x/crypto | v0.59.0 | v0.60.0 |
+
+### 🧪 Sample apps and tests
+
+- The Go and .NET `aws-sdk` wrapper sample apps now use the `ver-1-166-0` collector layer ARNs, so the canary tests run against this release.
+- Go: the expected trace template matches otelhttp `v0.73.0` span names and the new S3/Lambda segment order ([#1184](https://github.com/aws-observability/aws-otel-lambda/pull/1184)).
+- .NET: the sample pins OpenTelemetry .NET packages to the last versions that target `net8.0` ([#1184](https://github.com/aws-observability/aws-otel-lambda/pull/1184)).
+
 ## 2026-08-25 Release (CVE Remediation)
 
 **Security update:** Updated ADOT Collector from v0.48.0 to v0.49.0 (OTel Collector v0.156.0, Go 1.26.4) to address 34 CVEs (8 critical, 13 high, 12 medium, 1 low) reported against the previously published ver-0-151-0 collector layer.

@@ -1,12 +1,42 @@
 # AWS managed OpenTelemetry Lambda Layers
 
-As a downstream Repo of [opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda), ___aws-otel-lambda___ publishes AWS managed OpenTelemetry Lambda layers that are preconfigured for use with AWS services and bundle the reduced ADOT Collector. Users can onboard to OpenTelemetry in their existing Lambda functions by adding these ready-made layers directly.
-- Python layer [**aws-otel-python-<amd64|arm64>-ver-1-32-0**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-python) contains OpenTelemetry Python `v1.32.0` and ADOT Collector for Lambda `v0.49.0`
-- Nodejs layer [**aws-otel-nodejs-<amd64|arm64>-ver-1-30-2**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-js) contains OpenTelemetry JavaScript Core `v1.30.0` with AWS Lambda Instrumentation `v0.50.3` and ADOT Collector for Lambda `v0.49.0`
-- Java-Wrapper layer [**aws-otel-java-wrapper-<amd64|arm64>-ver-1-32-0**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-java) contains OpenTelemetry Java `v1.32.0` and ADOT Collector for Lambda `v0.49.0`
-- Java-Agent layer [**aws-otel-java-agent-<amd64|arm64>-ver-1-32-0**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-java-auto-instr) contains AWS Distro for OpenTelemetry Java Instrumentation `v1.32.0` and ADOT Collector for Lambda `v0.49.0`
-- Collector layer **aws-otel-collector-<amd64|arm64>-ver-0-156-0** contains ADOT Collector for Lambda `v0.49.0`. Compatible with [.NET](https://aws-otel.github.io/docs/getting-started/lambda/lambda-dotnet) and [Go](https://aws-otel.github.io/docs/getting-started/lambda/lambda-go) runtimes.
+<p>
+  <img alt="ADOT Collector" src="https://img.shields.io/badge/ADOT%20Collector-v0.166.0-blue?logo=opentelemetry&logoColor=white">
+  <img alt="Architectures" src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-informational?logo=awslambda&logoColor=white">
+  <img alt="Runtimes" src="https://img.shields.io/badge/runtimes-.NET%20%7C%20Go-success">
+</p>
 
+> [!IMPORTANT]
+> 📢 **Recommended:** use the [ADOT Lambda layers with Application Signals](https://aws-otel.github.io/docs/getting-started/lambda). They instrument your function without a separate collector and send telemetry straight to Amazon CloudWatch.
+
+## 🗄️ (Not Recommended) Legacy ADOT Lambda Layers with Embedded Collector
+
+> [!WARNING]
+> These layers add the overhead of a collector running inside your function. Use them only if you need to export telemetry to an endpoint other than CloudWatch. See [Using the legacy ADOT Lambda Layers with embedded collector](https://aws-otel.github.io/docs/getting-started/lambda#not-recommended-using-the-legacy-adot-lambda-layers-with-embedded-collector).
+
+### 📦 Collector layer `v0.166.0`
+
+The collector layer is the one to use with [.NET](https://aws-otel.github.io/docs/getting-started/lambda/lambda-dotnet) and [Go](https://aws-otel.github.io/docs/getting-started/lambda/lambda-go), since Go has no Application Signals layer.
+
+| Architecture | Layer name | Contents |
+|--------------|------------|----------|
+| 🖥️ `amd64` (x86_64) | **`aws-otel-collector-amd64-ver-1-166-0`** | ADOT Collector for Lambda `v0.166.0` |
+| 💪 `arm64` (Graviton) | **`aws-otel-collector-arm64-ver-1-166-0`** | ADOT Collector for Lambda `v0.166.0` |
+
+<details>
+<summary><b>📜 Older SDK layers with embedded collector (no longer documented on the ADOT site)</b></summary>
+<br>
+
+As a downstream Repo of [opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda), ___aws-otel-lambda___ publishes AWS managed OpenTelemetry Lambda layers that are preconfigured for use with AWS services and bundle the reduced ADOT Collector. Users can onboard to OpenTelemetry in their existing Lambda functions by adding these ready-made layers directly.
+
+| Layer | Contents | ADOT Collector |
+|-------|----------|----------------|
+| 🐍 [**`aws-otel-python-<amd64\|arm64>-ver-1-32-0`**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-python) | OpenTelemetry Python `v1.32.0` | `v0.49.0` |
+| 🟩 [**`aws-otel-nodejs-<amd64\|arm64>-ver-1-30-2`**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-js) | OpenTelemetry JavaScript Core `v1.30.0` with AWS Lambda Instrumentation `v0.50.3` | `v0.49.0` |
+| ☕ [**`aws-otel-java-wrapper-<amd64\|arm64>-ver-1-32-0`**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-java) | OpenTelemetry Java `v1.32.0` | `v0.49.0` |
+| ☕ [**`aws-otel-java-agent-<amd64\|arm64>-ver-1-32-0`**](https://aws-otel.github.io/docs/getting-started/lambda/lambda-java-auto-instr) | AWS Distro for OpenTelemetry Java Instrumentation `v1.32.0` | `v0.49.0` |
+
+</details>
 
 
 ## Sample Apps
