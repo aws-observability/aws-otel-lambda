@@ -25,18 +25,18 @@ jobs:
         architecture: [ amd64, arm64 ]
         runtime: [python3.11, python3.12, python3.13, python3.14, python3.15]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: '~1.26.2'
           check-latest: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
       - name: Cache (Python)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/go/pkg/mod
@@ -44,7 +44,7 @@ jobs:
           key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}-go-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-pip-
-      - uses: aws-actions/configure-aws-credentials@v4.0.2
+      - uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ secrets.INTEG_TEST_LAMBDA_ROLE_ARN }}
           role-duration-seconds: 7200
@@ -57,7 +57,7 @@ jobs:
       - name: Patch ADOT
         run: ./patch-upstream.sh
       - name: Login to Public ECR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: public.ecr.aws
       - name: Build layers / functions
@@ -73,7 +73,7 @@ jobs:
         run: |
           echo TERRAFORM_DIRECTORY=python/integration-tests/aws-sdk/wrapper |
           tee --append $GITHUB_ENV
-      - uses: hashicorp/setup-terraform@v2
+      - uses: hashicorp/setup-terraform@v4
       - name: Initialize terraform
         run: terraform init
         working-directory: ${{ env.TERRAFORM_DIRECTORY }}
@@ -104,7 +104,7 @@ jobs:
       - name: Send request to endpoint
         run: curl -sS ${{ steps.extract-endpoint.outputs.stdout }}
       - name: Checkout test framework
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: aws-observability/aws-otel-test-framework
           path: test-framework
